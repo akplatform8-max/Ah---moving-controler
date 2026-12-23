@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A H Moving — Customize Panel v3 (পার্টনার হেডার অ্যাভাটার লাইভ সিঙ্ক)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #04193f;
+      --navy-2: #0a2d6b;
+      --gold: #ffcf12;
+      --bg: #eef3fb;
+      --card: #ffffff;
+      --border: #d7e2f2;
+      --text: #0f172a;
+      --muted: #475569;
+      --ok: #15803d;
+      --warn: #b45309;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(90deg, #021433 0%, #092a66 100%);
+      color: #fff;
+      border-bottom: 3px solid var(--gold);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: var(--gold); color: #021433;
+      display: grid; place-items: center; font-weight: 900; overflow: hidden;
+    }
+    .brand-badge img { width: 100%; height: 100%; object-fit: cover; }
+    .brand h1 { margin: 0; font-size: 18px; color: var(--gold); font-weight: 900; }
+    .brand p { margin: 0; font-size: 12px; color: #dbeafe; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      border: none; border-radius: 10px; padding: 8px 13px;
+      font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .btn-gold { background: var(--gold); color: #021433; }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-outline { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+    .btn-danger { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 14px;
+      padding: 14px;
+      max-width: 1460px;
+      margin: 0 auto;
+    }
+    @media (max-width: 980px) { .workspace { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 8px 24px rgba(4,25,63,0.06);
+    }
+
+    /* Quick Avatar Highlight Card (স্ক্রিনশটের উপরের বাম কোণার মানুষের ছবি) */
+    .avatar-spotlight {
+      background: linear-gradient(135deg, #04193f 0%, #0b3275 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 14px;
+      border: 2px solid var(--gold);
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    @media (max-width: 560px) { .avatar-spotlight { grid-template-columns: 1fr; } }
+    .avatar-ring {
+      width: 84px; height: 84px; border-radius: 50%;
+      border: 3px solid var(--gold); background: #fff;
+      display: grid; place-items: center; overflow: hidden; margin: 0 auto;
+    }
+    .avatar-ring img { width: 100%; height: 100%; object-fit: cover; }
+    .avatar-spotlight h2 { margin: 0 0 4px; font-size: 16px; color: var(--gold); font-weight: 900; }
+    .avatar-spotlight p { margin: 0 0 10px; font-size: 12.5px; color: #dbeafe; }
+    .spotlight-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    /* হেডার বাটন */
+    .header-box {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .header-fields {
+      display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 10px; align-items: center;
+    }
+    @media (max-width: 680px) { .header-fields { grid-template-columns: 1fr; } }
+    .logo-box {
+      display: flex; align-items: center; gap: 8px;
+      background: #fff; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--border);
+    }
+    .logo-thumb {
+      width: 40px; height: 40px; border-radius: 8px; background: #eef3fb;
+      display: grid; place-items: center; overflow: hidden; flex-shrink: 0; font-size: 11px; font-weight: 800;
+    }
+    .logo-thumb img { width: 100%; height: 100%; object-fit: contain; }
+
+    .mode-switch {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px;
+    }
+    .mode-btn {
+      padding: 12px 14px; border-radius: 14px; border: 2px solid var(--border);
+      background: #f8fafc; color: var(--navy); font-family: inherit;
+      font-size: 15px; font-weight: 900; cursor: pointer;
+    }
+    .mode-btn.active { background: var(--navy); color: var(--gold); border-color: var(--gold); }
+
+    .mode-section { display: none; }
+    .mode-section.active { display: block; }
+
+    .sub-tabs {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px;
+    }
+    .sub-tab {
+      background: #f1f5f9; color: var(--navy); border: 1px solid #cbd5e1;
+      border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 800;
+      font-family: inherit; cursor: pointer;
+    }
+    .sub-tab.active { background: var(--gold); color: #021433; border-color: var(--navy); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (max-width: 620px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .slot-card {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 14px;
+      padding: 11px; display: flex; flex-direction: column; gap: 7px;
+    }
+    .slot-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .slot-title { font-size: 13.5px; font-weight: 900; color: var(--navy); }
+    .slot-key { font-size: 10.5px; color: var(--muted); font-family: monospace; white-space: nowrap; }
+    .slot-map {
+      font-size: 11.5px; color: #0b3275; background: #e8f0fe;
+      border-left: 3px solid var(--navy); padding: 5px 8px; border-radius: 6px;
+      font-weight: 700;
+    }
+    .slot-preview {
+      width: 100%; height: 84px; border-radius: 10px; border: 1px dashed #94a3b8;
+      background: #fff; display: grid; place-items: center; overflow: hidden;
+      font-size: 12px; color: var(--muted); font-weight: 700;
+    }
+    .slot-preview img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .input {
+      width: 100%; border: 1px solid #cbd5e1; border-radius: 9px;
+      padding: 7px 10px; font-family: inherit; font-size: 12.5px; background: #fff;
+    }
+    .slot-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn-sm {
+      padding: 5px 9px; border-radius: 8px; font-size: 11.5px; font-weight: 800;
+      border: 1px solid #cbd5e1; background: #fff; color: var(--navy); cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-sm.primary { background: var(--navy); color: var(--gold); border-color: var(--navy); }
+
+    .text-card {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px; display: flex; flex-direction: column; gap: 5px;
+    }
+    .text-card label { font-size: 12.5px; font-weight: 800; color: var(--navy); }
+    .text-card small { font-size: 11px; color: var(--muted); }
+
+    .preview-wrap { position: sticky; top: 76px; }
+    .preview-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .status-pill {
+      font-size: 12px; font-weight: 800; padding: 4px 10px;
+      border-radius: 999px; background: #dcfce7; color: var(--ok);
+    }
+    .status-pill.saving { background: #fef3c7; color: var(--warn); }
+    .phone-preview {
+      width: 100%; max-width: 440px; height: 760px; margin: 0 auto;
+      border: 8px solid #021433; border-radius: 34px; overflow: hidden;
+      background: #021433; box-shadow: 0 18px 40px rgba(2,20,51,0.28);
+    }
+    .phone-preview iframe { width: 100%; height: 100%; border: 0; background: #f5f5f7; }
+    .toast {
+      position: fixed; bottom: 18px; left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: #021433; color: var(--gold); border: 2px solid var(--gold);
+      padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 800;
+      opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div id="studioIconBadge" class="brand-badge">AH</div>
+      <div>
+        <h1>A H Moving — Customize Panel v3</h1>
+        <p>পার্টনার হেডার অ্যাভাটার (বাম কোণার মানুষের ছবি) ফাস্ট-সিঙ্ক + Firebase স্থায়ী সংরক্ষণ</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-green" onclick="saveAndSyncNow()">💾 সেভ ও লাইভ সিঙ্ক</button>
+      <button class="btn btn-gold" onclick="syncToUserPanel()">⚡ শুধু সিঙ্ক</button>
+      <button class="btn btn-outline" onclick="exportJson()">📤 JSON</button>
+      <button class="btn btn-outline" onclick="document.getElementById('importJsonInput').click()">📥 ইমপোর্ট</button>
+      <button class="btn btn-danger" onclick="resetAll()">↺ রিসেট</button>
+      <input id="importJsonInput" type="file" accept="application/json" style="display:none;" onchange="importJson(event)" />
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="panel">
+      <!-- স্ক্রিনশটের উপরের বাম কোণার মানুষের ছবি সরাসরি পরিবর্তনের স্পটলাইট -->
+      <div class="avatar-spotlight">
+        <div class="avatar-ring" id="partnerAvatarSpotlight">AH</div>
+        <div>
+          <h2>👤 পার্টনার হেডার অ্যাভাটার (বাম কোণার মানুষের ছবি)</h2>
+          <p>ছবি আপলোড বা URL দিলেই সাথে সাথে Firebase-এ সেভ হবে এবং কয়েক সেকেন্ডের মধ্যেই ইউজার প্যানেলে আপডেট হয়ে যাবে।</p>
+          <div class="spotlight-row">
+            <button class="btn btn-gold" type="button" onclick="pickFile('partnerAvatarUrl')">📷 নতুন ছবি আপলোড</button>
+            <button class="btn btn-green" type="button" onclick="saveAndSyncNow()">⚡ এখনই সিঙ্ক</button>
+            <button class="btn btn-outline" type="button" onclick="clearSlot('partnerAvatarUrl')">ডিলিট</button>
+            <span id="avatarSyncBadge" class="status-pill">সিঙ্ক রেডি</span>
+          </div>
+          <div style="margin-top:8px;">
+            <input id="cfg_partnerAvatarUrl" class="input" placeholder="partnerAvatarUrl — ছবির URL বা Data URL..." oninput="onSlotUrl('partnerAvatarUrl', this.value)" />
+          </div>
+        </div>
+      </div>
+
+      <!-- হেডার বাটন -->
+      <div class="header-box">
+        <div style="font-size:14px;font-weight:900;color:var(--navy);margin-bottom:8px;">🏷️ হেডার বাটন (ওয়েবসাইটের নাম ও লোগো)</div>
+        <div class="header-fields">
+          <input id="cfg_brandName" class="input" placeholder="ওয়েবসাইটের নাম (যেমন: AH Moving)" oninput="onHeaderMetaChange()" />
+          <div class="logo-box">
+            <div class="logo-thumb" id="headerLogoThumb">লোগো</div>
+            <input id="cfg_logoUrl" class="input" placeholder="লোগো URL..." oninput="onSlotUrl('logoUrl', this.value)" />
+          </div>
+          <button class="btn-sm primary" type="button" onclick="pickFile('logoUrl')">📷 লোগো</button>
+        </div>
+      </div>
+
+      <!-- ১. বেসিক ও ২. পার্টনার -->
+      <div class="mode-switch">
+        <button id="modeBtn-partner" class="mode-btn active" type="button" onclick="switchMode('partner')">
+          ২. পার্টনার (Partner)
+        </button>
+        <button id="modeBtn-basic" class="mode-btn" type="button" onclick="switchMode('basic')">
+          ১. বেসিক (Basic)
+        </button>
+      </div>
+
+      <!-- পার্টনার সেকশন -->
+      <div id="mode-partner" class="mode-section active">
+        <div class="sub-tabs">
+          <button class="sub-tab active" data-psub="cards" onclick="switchPartnerSub('cards')">পার্টনার কার্ড ও বাটনের ছবি</button>
+          <button class="sub-tab" data-psub="texts" onclick="switchPartnerSub('texts')">বানান সংশোধন ও সেটিংস</button>
+        </div>
+        <div id="psub-cards" class="psub-panel"><div id="grid-partner-cards" class="grid-2"></div></div>
+        <div id="psub-texts" class="psub-panel" style="display:none;"><div id="texts-partner" class="grid-2"></div></div>
+      </div>
+
+      <!-- বেসিক সেকশন -->
+      <div id="mode-basic" class="mode-section">
+        <div class="sub-tabs">
+          <button class="sub-tab active" data-bsub="loginBg" onclick="switchBasicSub('loginBg')">লগইন পেজ ব্যাকগ্রাউন্ড</button>
+          <button class="sub-tab" data-bsub="buttons" onclick="switchBasicSub('buttons')">বেসিকের সব বাটনের ছবি</button>
+          <button class="sub-tab" data-bsub="packages" onclick="switchBasicSub('packages')">১০টি প্যাকেজ গ্রিড</button>
+          <button class="sub-tab" data-bsub="texts" onclick="switchBasicSub('texts')">বানান ও তথ্য</button>
+        </div>
+        <div id="bsub-loginBg" class="bsub-panel"><div id="grid-basic-login" class="grid-2"></div></div>
+        <div id="bsub-buttons" class="bsub-panel" style="display:none;"><div id="grid-basic-buttons" class="grid-2"></div></div>
+        <div id="bsub-packages" class="bsub-panel" style="display:none;"><div id="grid-basic-packages" class="grid-2"></div></div>
+        <div id="bsub-texts" class="bsub-panel" style="display:none;"><div id="texts-basic" class="grid-2"></div></div>
+      </div>
+    </section>
+
+    <aside class="panel preview-wrap">
+      <div class="preview-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="color:var(--navy);">লাইভ ইউজার প্রিভিউ</strong>
+          <span id="syncStatus" class="status-pill">Firebase সংযুক্ত</span>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <input id="previewFileInput" class="input" style="width:195px;" value="ah-moving-live-preview-v12.html" />
+          <button class="btn-sm primary" onclick="loadPreviewFrame()">লোড</button>
+        </div>
+      </div>
+      <div class="phone-preview">
+        <iframe id="userPreviewFrame" src="ah-moving-live-preview-v12.html"></iframe>
+      </div>
+    </aside>
+  </main>
+
+  <input id="filePicker" type="file" accept="image/*" style="display:none;" onchange="onFilePicked(event)" />
+
+  <script>
+    const CMS_KEY = "ah_moving_cms_media_v6";
+    const FIREBASE_DB_URL = "https://ahmoving-39703-default-rtdb.firebaseio.com";
+    let pendingFileKey = null;
+    let saveTimer = null;
+    let bc = null;
+    try { bc = new BroadcastChannel("ah_moving_cms_channel"); } catch (e) {}
+
+    const PARTNER_CARD_SLOTS = [
+      { key: "partnerAvatarUrl", label: "পার্টনার হেডার অ্যাভাটার (বাম কোণা)", map: "দেখাবে: স্ক্রিনশটের উপরের বাম কোণায় মানুষের ছবির জায়গায়" },
+      { key: "partnerTimeBannerUrl", label: "পার্টনার টাইম ব্যানার", map: "দেখাবে: বর্তমান সময় ও ট্রাক ব্যানারে" },
+      { key: "partnerCard1Url", label: "কার্ড ১: কিলোমিটার অনুযায়ী ভাড়া", map: "দেখাবে: ১ নম্বর কার্ডের ম্যাপ/আইকনে" },
+      { key: "partnerCard2Url", label: "কার্ড ২: গাড়ির আয়তন (TON)", map: "দেখাবে: ২ নম্বর কার্ডের TON আইকনে" },
+      { key: "partnerCard3Url", label: "কার্ড ৩: গাড়ির চ্যাসিস নাম্বার", map: "দেখাবে: ৩ নম্বর কার্ডের চ্যাসিস আইকনে" },
+      { key: "partnerCard4Url", label: "কার্ড ৪: লাইভ জিপিএস লোকেশন", map: "দেখাবে: ৪ নম্বর কার্ডের GPS আইকনে" },
+      { key: "partnerCard5Url", label: "কার্ড ৫: এনআইডি ভেরিফিকেশন", map: "দেখাবে: ৫ নম্বর কার্ডের NID আইকনে" },
+      { key: "partnerCard6Url", label: "কার্ড ৬: আমার অর্ডার", map: "দেখাবে: ৬ নম্বর কার্ডের অর্ডার আইকনে" },
+      { key: "partnerCard7Url", label: "কার্ড ৭: কাজের জন্য লোক খোঁজা হচ্ছে", map: "দেখাবে: ৭ নম্বর কার্ডের গ্রুপ আইকনে" }
+    ];
+
+    const BASIC_LOGIN_SLOTS = [
+      { key: "loginBgUrl", label: "লগইন পেজ ব্যাকগ্রাউন্ড", map: "দেখাবে: লগইন স্ক্রিনের ব্যাকগ্রাউন্ডে" },
+      { key: "appIconUrl", label: "অ্যাপ আইকন (Favicon)", map: "দেখাবে: ব্রাউজার ট্যাব ও অ্যাপ আইকনে" },
+      { key: "basicHeaderAvatarUrl", label: "টপ হেডার মানুষের অ্যাভাটার", map: "দেখাবে: Basic হোম পেজের টপবারে" },
+      { key: "basicHeroUrl", label: "হিরো ব্যানার ছবি", map: "দেখাবে: Basic হোম পেজের হিরো ব্যানারে" }
+    ];
+
+    const BASIC_BUTTON_SLOTS = [
+      { key: "basicHeroBtnUrl", label: "হিরো বুক বাটন", map: "দেখাবে: হিরো ব্যানারের বুক বাটনে" },
+      { key: "basicNearbyBannerUrl", label: "কাছাকাছি গাড়ি ব্যানার", map: "দেখাবে: কাছাকাছি গাড়ি সেকশনের ব্যানারে" },
+      { key: "basicNearbyBtnUrl", label: "কাছাকাছি বাটন", map: "দেখাবে: কাছাকাছি গাড়ি খোঁজার বাটনে" },
+      { key: "basicCustomBannerUrl", label: "কাস্টম অর্ডার ব্যানার", map: "দেখাবে: কাস্টম অর্ডার কার্ডে" },
+      { key: "basicCustomBtnUrl", label: "কাস্টম অর্ডার বাটন", map: "দেখাবে: কাস্টম অর্ডার বাটনে" },
+      { key: "basicCalcBannerUrl", label: "দূরত্ব ক্যালকুলেটর ব্যানার", map: "দেখাবে: ক্যালকুলেটর ব্যানারে" },
+      { key: "basicCalcBtnUrl", label: "ক্যালকুলেটর বাটন", map: "দেখাবে: ক্যালকুলেটর বাটনে" },
+      { key: "basicWaBannerUrl", label: "WhatsApp ব্যানার", map: "দেখাবে: WhatsApp কার্ডে" },
+      { key: "basicWaBtnUrl", label: "WhatsApp বাটন", map: "দেখাবে: WhatsApp বাটনে" },
+      { key: "basicFabUrl", label: "মাঝের FAB ট্রাক বাটন", map: "দেখাবে: বটম মেনুর মাঝের FAB বাটনে" },
+      { key: "navHomeIconUrl", label: "নেভ: হোম", map: "দেখাবে: নিচের হোম বাটনে" },
+      { key: "navNearbyIconUrl", label: "নেভ: কাছাকাছি", map: "দেখাবে: নিচের কাছাকাছি বাটনে" },
+      { key: "navOrdersIconUrl", label: "নেভ: আমার অর্ডার", map: "দেখাবে: নিচের অর্ডার বাটনে" },
+      { key: "navProfileIconUrl", label: "নেভ: প্রোফাইল", map: "দেখাবে: নিচের প্রোফাইল বাটনে" }
+    ];
+
+    const BASIC_PACKAGE_SLOTS = [
+      { key: "pkg_t1", label: "প্যাকেজ ১: ছোট ট্রাক (১ টন)", map: "প্যাকেজ গ্রিড ১" },
+      { key: "pkg_t2", label: "প্যাকেজ ২: মাঝারি ট্রাক (২ টন)", map: "প্যাকেজ গ্রিড ২" },
+      { key: "pkg_t3", label: "প্যাকেজ ৩: বড় ট্রাক (৩ টন)", map: "প্যাকেজ গ্রিড ৩" },
+      { key: "pkg_l2", label: "প্যাকেজ ৪: ট্রাক + ২ লেবার", map: "প্যাকেজ গ্রিড ৪" },
+      { key: "pkg_l4", label: "প্যাকেজ ৫: ট্রাক + ৪ লেবার", map: "প্যাকেজ গ্রিড ৫" },
+      { key: "pkg_hs", label: "প্যাকেজ ৬: বাসা শিফট", map: "প্যাকেজ গ্রিড ৬" },
+      { key: "pkg_os", label: "প্যাকেজ ৭: অফিস শিফট", map: "প্যাকেজ গ্রিড ৭" },
+      { key: "pkg_ss", label: "প্যাকেজ ৮: দোকান শিফট", map: "প্যাকেজ গ্রিড ৮" },
+      { key: "pkg_lo", label: "প্যাকেজ ৯: শুধু লেবার", map: "প্যাকেজ গ্রিড ৯" },
+      { key: "pkg_sp", label: "প্যাকেজ ১০: স্পেশাল", map: "প্যাকেজ গ্রিড ১০" }
+    ];
+
+    const PARTNER_TEXTS = [
+      { key: "partnerTitle", label: "পার্টনার ড্যাশবোর্ড শিরোনাম", placeholder: "AH Moving", map: "পার্টনার প্যানেলের শীর্ষে দেখাবে" },
+      { key: "partnerSubtitle", label: "সাব-টাইটেল (বানান ঠিক করুন)", placeholder: "সম্মানিত পরিবহন কর্মী", map: "পার্টনার নামের নিচে দেখাবে" },
+      { key: "partnerCard1Label", label: "কার্ড ১-এর লেখা", placeholder: "কিলোমিটার অনুযায়ী ভাড়া", map: "কার্ড ১" },
+      { key: "partnerCard2Label", label: "কার্ড ২-এর লেখা", placeholder: "গাড়ির আয়তন", map: "কার্ড ২" },
+      { key: "partnerCard3Label", label: "কার্ড ৩-এর লেখা", placeholder: "গাড়ির চ্যাসিস নাম্বার", map: "কার্ড ৩" },
+      { key: "partnerCard4Label", label: "কার্ড ৪-এর লেখা", placeholder: "লাইভ জিপিএস লোকেশন", map: "কার্ড ৪" },
+      { key: "partnerCard5Label", label: "কার্ড ৫-এর লেখা", placeholder: "এনআইডি ভেরিফিকেশন", map: "কার্ড ৫" },
+      { key: "partnerCard6Label", label: "কার্ড ৬-এর লেখা", placeholder: "আমার অর্ডার", map: "কার্ড ৬" },
+      { key: "partnerCard7Label", label: "কার্ড ৭-এর লেখা", placeholder: "কাজের জন্য লোক খোঁজা হচ্ছে", map: "কার্ড ৭" }
+    ];
+
+    const BASIC_TEXTS = [
+      { key: "tagline", label: "ট্যাগলাইন", placeholder: "Together for a better journey...", map: "হেডার/লগইনের নিচে দেখাবে" },
+      { key: "heroTitle", label: "হিরো শিরোনাম", placeholder: "বাসা পরিবর্তন এখন হচ্ছে আরও সহজ!", map: "Basic হোম ব্যানারে দেখাবে" },
+      { key: "whatsappNumber", label: "WhatsApp নম্বর", placeholder: "8801700000000", map: "WhatsApp সাপোর্ট বাটনে যুক্ত হবে" },
+      { key: "calcRatePerKm", label: "প্রতি কিমি রেট (টাকা)", placeholder: "45", map: "দূরত্ব ক্যালকুলেটরে দেখাবে" }
+    ];
+
+    function getState() {
+      try { return JSON.parse(localStorage.getItem(CMS_KEY) || "{}"); } catch (e) { return {}; }
+    }
+
+    function renderSlotGrid(containerId, slots) {
+      const state = getState();
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = slots.map(s => {
+        const val = state[s.key] || "";
+        const safe = String(val).replace(/"/g, "&quot;");
+        return `
+          <div class="slot-card">
+            <div class="slot-head">
+              <span class="slot-title">${s.label}</span>
+              <span class="slot-key">${s.key}</span>
+            </div>
+            <div class="slot-map">${s.map}</div>
+            <div class="slot-preview" id="prev_${s.key}">
+              ${val ? `<img src="${safe}" alt="${s.label}" onerror="this.parentElement.textContent='ছবি লোড হয়নি'" />` : "ডিফল্ট / খালি"}
+            </div>
+            <input class="input" type="text" value="${safe}" placeholder="ছবির URL বা Data URL..." oninput="onSlotUrl('${s.key}', this.value)" />
+            <div class="slot-btns">
+              <button class="btn-sm primary" type="button" onclick="pickFile('${s.key}')">📷 আপলোড</button>
+              <button class="btn-sm" type="button" onclick="clearSlot('${s.key}')">ডিলিট</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderTextGrid(containerId, fields) {
+      const state = getState();
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = fields.map(f => {
+        const val = state[f.key] || "";
+        const safe = String(val).replace(/"/g, "&quot;");
+        return `
+          <div class="text-card">
+            <label>${f.label}</label>
+            <input class="input" type="text" value="${safe}" placeholder="${f.placeholder}" oninput="onTextChange('${f.key}', this.value)" />
+            <small>${f.map}</small>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAll() {
+      const state = getState();
+      document.getElementById("cfg_brandName").value = state.brandName || "";
+      document.getElementById("cfg_logoUrl").value = state.logoUrl || "";
+      document.getElementById("cfg_partnerAvatarUrl").value = state.partnerAvatarUrl || "";
+
+      const badge = document.getElementById("studioIconBadge");
+      const thumb = document.getElementById("headerLogoThumb");
+      const logoSrc = state.logoUrl || state.appIconUrl || "";
+      if (logoSrc) {
+        const safe = String(logoSrc).replace(/"/g, "&quot;");
+        badge.innerHTML = `<img src="${safe}" alt="Logo" />`;
+        thumb.innerHTML = `<img src="${safe}" alt="Logo" />`;
+      } else {
+        badge.textContent = "AH";
+        thumb.textContent = "লোগো";
+      }
+
+      const spot = document.getElementById("partnerAvatarSpotlight");
+      if (state.partnerAvatarUrl) {
+        const safeAv = String(state.partnerAvatarUrl).replace(/"/g, "&quot;");
+        spot.innerHTML = `<img src="${safeAv}" alt="Partner Avatar" onerror="this.parentElement.textContent='AH'" />`;
+      } else {
+        spot.textContent = "AH";
+      }
+
+      renderSlotGrid("grid-partner-cards", PARTNER_CARD_SLOTS);
+      renderSlotGrid("grid-basic-login", BASIC_LOGIN_SLOTS);
+      renderSlotGrid("grid-basic-buttons", BASIC_BUTTON_SLOTS);
+      renderSlotGrid("grid-basic-packages", BASIC_PACKAGE_SLOTS);
+      renderTextGrid("texts-partner", PARTNER_TEXTS);
+      renderTextGrid("texts-basic", BASIC_TEXTS);
+    }
+
+    function broadcastFastSync(payload) {
+      const frame = document.getElementById("userPreviewFrame");
+      if (frame && frame.contentWindow) {
+        frame.contentWindow.postMessage({ type: "AH_MOVING_CMS_SYNC", payload }, "*");
+      }
+      if (bc) {
+        try { bc.postMessage({ type: "AH_MOVING_CMS_SYNC", payload }); } catch (e) {}
+      }
+    }
+
+    function onHeaderMetaChange() {
+      const next = { ...getState(), brandName: document.getElementById("cfg_brandName").value.trim() };
+      localStorage.setItem(CMS_KEY, JSON.stringify(next));
+      broadcastFastSync(next);
+      scheduleSave(false);
+    }
+
+    function onSlotUrl(key, value) {
+      const next = { ...getState() };
+      const trimmed = value.trim();
+      if (trimmed) next[key] = trimmed; else delete next[key];
+      localStorage.setItem(CMS_KEY, JSON.stringify(next));
+      broadcastFastSync(next);
+      if (key === "partnerAvatarUrl") {
+        const spot = document.getElementById("partnerAvatarSpotlight");
+        spot.innerHTML = trimmed ? `<img src="${trimmed.replace(/"/g, "&quot;")}" alt="Avatar" />` : "AH";
+        document.getElementById("avatarSyncBadge").textContent = "সিঙ্ক হচ্ছে...";
+      }
+      const prev = document.getElementById("prev_" + key);
+      if (prev) {
+        prev.innerHTML = trimmed
+          ? `<img src="${trimmed.replace(/"/g, "&quot;")}" alt="Preview" onerror="this.parentElement.textContent='ছবি লোড হয়নি'" />`
+          : "ডিফল্ট / খালি";
+      }
+      if (key === "logoUrl" || key === "appIconUrl") renderAll();
+      scheduleSave(key === "partnerAvatarUrl");
+    }
+
+    function onTextChange(key, value) {
+      const next = { ...getState(), [key]: value };
+      localStorage.setItem(CMS_KEY, JSON.stringify(next));
+      broadcastFastSync(next);
+      scheduleSave(false);
+    }
+
+    function pickFile(key) {
+      pendingFileKey = key;
+      document.getElementById("filePicker").click();
+    }
+
+    function onFilePicked(e) {
+      const file = e.target.files && e.target.files[0];
+      const key = pendingFileKey;
+      e.target.value = "";
+      if (!file || !key) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = key === "partnerAvatarUrl" ? 360 : (key === "loginBgUrl" ? 900 : 512);
+          const scale = Math.min(maxDim / img.width, maxDim / img.height, 1);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = key === "partnerAvatarUrl"
+            ? canvas.toDataURL("image/jpeg", 0.82)
+            : canvas.toDataURL("image/png", 0.85);
+          const next = { ...getState(), [key]: dataUrl };
+          localStorage.setItem(CMS_KEY, JSON.stringify(next));
+          broadcastFastSync(next);
+          renderAll();
+          saveToFirebase(false, key === "partnerAvatarUrl");
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function clearSlot(key) {
+      const next = { ...getState() };
+      delete next[key];
+      localStorage.setItem(CMS_KEY, JSON.stringify(next));
+      broadcastFastSync(next);
+      renderAll();
+      try {
+        await fetch(`${FIREBASE_DB_URL}/cms_media/${key}.json`, { method: "DELETE" });
+        await fetch(`${FIREBASE_DB_URL}/cms_media/updatedAt.json`, {
+          method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Date.now())
+        });
+        toast("ডিলিট ও Firebase থেকে মুছে ফেলা হয়েছে!");
+      } catch (e) { toast("লোকাল থেকে ডিলিট হয়েছে!"); }
+    }
+
+    function scheduleSave(fast = false) {
+      const st = document.getElementById("syncStatus");
+      st.textContent = "সেভ হচ্ছে...";
+      st.classList.add("saving");
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => saveToFirebase(true, fast), fast ? 150 : 450);
+    }
+
+    async function saveAndSyncNow() {
+      broadcastFastSync(getState());
+      await saveToFirebase(false, true);
+    }
+
+    function syncToUserPanel(silent = false) {
+      broadcastFastSync(getState());
+      if (!silent) toast("ইউজার প্যানেলে লাইভ সিঙ্ক পাঠানো হয়েছে!");
+    }
+
+    async function saveToFirebase(silent = false, patchAvatarOnly = false) {
+      const payload = getState();
+      const st = document.getElementById("syncStatus");
+      const avBadge = document.getElementById("avatarSyncBadge");
+      const now = Date.now();
+      try {
+        let res;
+        if (patchAvatarOnly && payload.partnerAvatarUrl) {
+          res = await fetch(`${FIREBASE_DB_URL}/cms_media.json`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ partnerAvatarUrl: payload.partnerAvatarUrl, updatedAt: now })
+          });
+        } else {
+          res = await fetch(`${FIREBASE_DB_URL}/cms_media.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ...payload, updatedAt: now })
+          });
+        }
+        if (res.ok) {
+          st.textContent = "Firebase সেভড";
+          st.classList.remove("saving");
+          if (avBadge) avBadge.textContent = "লাইভ আপডেট হয়েছে";
+          if (!silent) toast("সেভ হয়েছে ও ইউজার প্যানেলে সিঙ্ক হয়েছে!");
+        }
+      } catch (e) {
+        st.textContent = "অফলাইন / পেন্ডিং";
+        st.classList.remove("saving");
+      }
+    }
+
+    async function loadFromFirebaseOnce() {
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/cms_media.json`);
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (remote && typeof remote === "object") {
+          const clean = { ...remote };
+          delete clean.updatedAt;
+          localStorage.setItem(CMS_KEY, JSON.stringify(clean));
+          renderAll();
+          broadcastFastSync(clean);
+        }
+      } catch (e) {}
+    }
+
+    function switchMode(mode) {
+      document.getElementById("modeBtn-basic").classList.toggle("active", mode === "basic");
+      document.getElementById("modeBtn-partner").classList.toggle("active", mode === "partner");
+      document.getElementById("mode-basic").classList.toggle("active", mode === "basic");
+      document.getElementById("mode-partner").classList.toggle("active", mode === "partner");
+    }
+
+    function switchBasicSub(sub) {
+      document.querySelectorAll("#mode-basic .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.bsub === sub));
+      document.querySelectorAll(".bsub-panel").forEach(p => p.style.display = "none");
+      document.getElementById("bsub-" + sub).style.display = "block";
+    }
+
+    function switchPartnerSub(sub) {
+      document.querySelectorAll("#mode-partner .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.psub === sub));
+      document.querySelectorAll(".psub-panel").forEach(p => p.style.display = "none");
+      document.getElementById("psub-" + sub).style.display = "block";
+    }
+
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(getState(), null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "ah-moving-customize-v3.json"; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importJson(e) {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const next = { ...getState(), ...parsed };
+          localStorage.setItem(CMS_KEY, JSON.stringify(next));
+          renderAll();
+          saveAndSyncNow();
+        } catch (err) { toast("সঠিক JSON ফাইল নয়!"); }
+      };
+      reader.readAsText(file);
+    }
+
+    async function resetAll() {
+      localStorage.removeItem(CMS_KEY);
+      renderAll();
+      const frame = document.getElementById("userPreviewFrame");
+      if (frame && frame.contentWindow) frame.contentWindow.postMessage({ type: "AH_MOVING_CMS_RESET" }, "*");
+      if (bc) {
+        try { bc.postMessage({ type: "AH_MOVING_CMS_RESET" }); } catch (e) {}
+      }
+      try { await fetch(`${FIREBASE_DB_URL}/cms_media.json`, { method: "DELETE" }); } catch (e) {}
+      toast("সব রিসেট ও Firebase থেকে ডিলিট হয়েছে!");
+    }
+
+    function loadPreviewFrame() {
+      const file = document.getElementById("previewFileInput").value.trim() || "ah-moving-live-preview-v12.html";
+      const frame = document.getElementById("userPreviewFrame");
+      frame.src = file;
+      frame.onload = () => broadcastFastSync(getState());
+    }
+
+    function toast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    renderAll();
+    loadFromFirebaseOnce();
+    document.getElementById("userPreviewFrame").addEventListener("load", () => broadcastFastSync(getState()));
+  </script>
+</body>
+</html>
